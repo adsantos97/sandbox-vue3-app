@@ -5,8 +5,27 @@ export const formSchema1 = z.object({
   email: schemaUtils.getEmail(),
 })
 
+/**
+ * Helpers to encode/decode stored first names.
+ * Stored form: "Alice (1)"  → base: "Alice"
+ */
+export const toStoredName = (base: string, contactDisplayIndex: number) =>
+  `${base} (${contactDisplayIndex})`
+
+export const toBaseName = (stored: string) =>
+  stored.replace(/\s*\(\d+\)$/, '')
+
 const contactSchema = z.object({
-  firstName: schemaUtils.getString(),
+  firstName: z
+    .array(
+      z
+        .string()
+        .min(1)
+        .regex(/\(\d+\)$/, {
+          message: 'First name must end with "(<contact index>)", e.g. "Alice (1)"',
+        }),
+    )
+    .min(1, 'Select at least one first name'),
   middleName: schemaUtils.getString(true),
   lastName: schemaUtils.getString(),
 })

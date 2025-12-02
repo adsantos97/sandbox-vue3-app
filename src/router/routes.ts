@@ -68,13 +68,13 @@ const routes = [
     path: '/test/5',
     name: 'test5',
     component: () => import('../views/examples/test5-view.vue'),
-    meta: { requiresAuth: true },
+    meta: { requiresAuth: false },
   },
   {
     path: '/test/6',
     name: 'test6',
     component: () => import('../views/examples/test6-view.vue'),
-    meta: { requiresAuth: true },
+    meta: { requiresAuth: false },
   },
   {
     path: '/unauthorized',
